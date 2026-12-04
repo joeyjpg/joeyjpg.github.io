@@ -2,153 +2,287 @@
 <html lang="en">
 
 <head>
-  <meta name="description" content="CheddarCheesey's Website Thingy" />
+  <meta name="description" content="CloverOfFour's Website Thingy" />
   <meta charset="utf-8">
-  <title>CheddarCheesey's Page</title>
+  <title>CloverOfFour's Page</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="CheddarCheesey">
+  <meta name="author" content="CloverOfFour">
   <meta property="og:image" content="pfp.jpg" />
   <script src="http://code.jquery.com/jquery-latest.min.js"></script>
   <link href='https://fonts.googleapis.com/css?family=JetBrains Mono' rel='stylesheet'>
   <style>
-    html, body{
-        width: 100%;
-        height: 100%;
-        font-family: 'JetBrains Mono';
-    }
-    body {
-        background: conic-gradient(
-            #191622 90deg,
-            #583b69 90deg 180deg,
-            #191622 180deg 270deg,
-            #583b69 270deg
-        );
-        background-repeat: repeat;
-        background-size: 120px 120px;
-        background-position: top left;
-        overflow: hidden;
-        animation: moveBackground 4s linear infinite;
-        text-align: center;
+    :root {
+      color-scheme: light;
+      font-family: "Lucida Grande", "Trebuchet MS", sans-serif;
+      color: #333;
+      background: #210b31;
+      --ink: #333;
+      --blue: #2874a5;
     }
 
-    @keyframes moveBackground {
-        0% {
-            background-position: 0 0;
-        }
-        100% {
-            background-position: -240px -120px;
-        }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: clamp(20px, 4vw, 64px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 350px);
+      align-items: center;
+      gap: clamp(28px, 5vw, 88px);
+      overflow-x: hidden;
+      color: var(--ink);
+      text-align: center;
+      background: linear-gradient(rgba(20, 7, 37, .08), rgba(20, 7, 37, .18)), url("wallpaper.png") center / cover fixed;
     }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
     .container {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        color: #BF9BE6;
+      position: relative;
+      width: min(100%, 720px);
+      justify-self: center;
+      padding: 2px;
+      overflow: hidden;
+      border: 1px solid #fff;
+      border-radius: 3px;
+      background: linear-gradient(155deg, #f8f8f8 0%, #d7d7d7 44%, #aaa 48%, #e8e8e8 100%);
+      box-shadow: 0 1px 0 #fff inset, 0 12px 32px rgba(9, 4, 17, .46);
+      animation: window-arrive .55s ease-out both;
+    }
+
+    .window-topbar {
+      position: relative;
+      height: 36px;
+      border: 1px solid #fff;
+      border-bottom-color: #747474;
+      border-radius: 3px 3px 0 0;
+      background: repeating-linear-gradient(0deg, #dedede 0 1px, #c8c8c8 1px 2px);
+      box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 -1px 0 rgba(55,55,55,.24) inset;
+    }
+
+    .window-lights { position: absolute; top: 11px; left: 12px; display: flex; gap: 6px; }
+    .window-lights i { width: 12px; height: 12px; border: 1px solid rgba(44,76,105,.35); border-radius: 50%; box-shadow: 0 1px 2px #31577866, 0 1px 1px #fff inset; }
+    .window-lights i:nth-child(1) { background: linear-gradient(#ffc2bd, #f15c56 55%, #bc302b); }
+    .window-lights i:nth-child(2) { background: linear-gradient(#fff1b1, #f3cb4d 55%, #c59c24); }
+    .window-lights i:nth-child(3) { background: linear-gradient(#c9f2ad, #7dca54 55%, #4d9d35); }
+
+    .profile-content {
+      display: grid;
+      grid-template-columns: minmax(145px, 220px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(22px, 5vw, 54px);
+      padding: clamp(24px, 5vw, 52px);
+      border: 1px solid #fff;
+      border-top: 0;
+      border-radius: 0 0 3px 3px;
+      background: linear-gradient(#fff, #f8f8f8 72%, #e9e9e9);
+      box-shadow: 0 1px 0 #fff inset;
     }
 
     .pfp {
-        border-radius: 50%;
-        border: 12px solid #372d42cc;
+      display: block;
+      width: min(100%, 205px);
+      aspect-ratio: 1;
+      justify-self: center;
+      object-fit: cover;
+      border: 7px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px #777, 0 3px 7px rgba(0,0,0,.3);
     }
-    
-    .socials img {
-        border-radius: 20px;
-    }
+
+    .identity { min-width: 0; }
+    .identity h1 { margin: 0 0 12px; color: #333; font: 700 clamp(1.55rem, 3.4vw, 2.5rem)/1.12 "Lucida Grande", "Trebuchet MS", sans-serif; letter-spacing: -.055em; text-shadow: 0 1px #fff; overflow-wrap: anywhere; }
+    .identity h3 { margin: 0 0 7px; color: #555; font: 600 clamp(.88rem, 1.5vw, 1.08rem)/1.4 "Lucida Grande", sans-serif; }
+    .identity small { color: #666; font-size: .82rem; }
+
+    .socials { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 26px; }
+    .socials a { display: block; width: 76px; height: auto; padding: 0; transition: transform .16s ease, filter .16s ease; }
+    .socials a:hover { transform: translateY(-3px); filter: drop-shadow(0 5px 3px rgba(0,0,0,.32)); }
+    .socials a:active { transform: translateY(1px); }
+    .socials img { display: block; width: 100%; height: auto; object-fit: contain; }
 
     .sidebar {
-        position: fixed;
-        top: 50%;
-        left: 100%;
-        transform: translate(-130px, -50%);
-        background-color: #7b5392aa;
-        width: 130px;
-        height: 100%;
-        color: #191622;
-        border-radius: 20px 0 0 20px; /* Top-left and bottom-left are rounded */
+      position: relative;
+      width: 100%;
+      max-height: calc(100svh - 48px);
+      justify-self: center;
+      padding: 14px;
+      overflow-y: auto;
+      border: 1px solid #fff;
+      border-radius: 3px;
+      color: #333;
+      background: linear-gradient(150deg, #f7f7f7, #d6d6d6 45%, #aaa 49%, #ededed);
+      box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgba(34,24,43,.56), 0 14px 32px rgba(9,4,17,.4);
     }
 
+    .sidebar h2 { margin: 0 0 14px; color: #333; font: 700 1rem/1.35 "Lucida Grande", sans-serif; text-shadow: 0 1px #fff; }
+    .project-list { display: grid; gap: 12px; }
+    .project-link { display: block; min-width: 0; border-radius: 3px; outline-offset: 3px; }
     .project {
-        position: relative;
-        width: 110px;
-        height: 200px;
-        left: 50%;
-        transform: translate(-50%, 0px);
-        background-color: #362f49;
-        border-style: solid;
-        border-width: 5px;
-        border-color: #191622;
-        border-radius: 10px;
-        padding-top: 10px;
-        color: #0a090ebb;
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      padding: 11px;
+      text-align: left;
+      border: 1px solid #fff;
+      border-radius: 3px;
+      background: linear-gradient(#fff, #e9f4fb 47%, #c8dfef 50%, #f5fbff);
+      box-shadow: 0 1px 0 #fff inset, 0 1px 0 #7695ac, 0 3px 7px rgba(0,0,0,.17);
+      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
     }
-    .projectimg {
-        width: 90px;
-        height: 90px;
-        border-style: solid;
-        border-width: 5px;
-        border-color: #262133;
-        border-radius: 10px;
+
+    .project-link:hover .project { transform: translateY(-2px); filter: brightness(1.035); box-shadow: 0 1px 0 #fff inset, 0 1px 0 #7695ac, 0 5px 10px rgba(0,0,0,.24); }
+    .project-link:active .project { transform: translateY(1px); box-shadow: 0 1px 0 #7899b2 inset, 0 1px 2px rgba(0,0,0,.2); }
+    .projectimg { display: block; width: 72px; height: 72px; object-fit: cover; border: 1px solid #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+    .project-copy { min-width: 0; }
+    .projtitle { margin-bottom: 5px; color: #203d56; font: 700 .88rem/1.25 "Lucida Grande", sans-serif; overflow-wrap: anywhere; }
+    .project small { display: block; color: #394e60; font: 400 .72rem/1.45 "Lucida Grande", sans-serif; overflow-wrap: anywhere; }
+
+    .audio-prompt { position: fixed; right: 18px; bottom: 18px; z-index: 5; max-width: min(440px, calc(100vw - 36px)); padding: 13px 15px; border: 1px solid #fff; border-radius: 3px; background: linear-gradient(#fff, #e9e9e9 46%, #c5c5c5 50%, #f5f5f5); color: #333; box-shadow: 0 1px 0 #fff inset, 0 6px 20px rgba(0,0,0,.38); font: 500 .82rem/1.4 "Lucida Grande", sans-serif; }
+    .audio-prompt[hidden] { display: none; }
+    .audio-prompt button { margin-left: 9px; padding: 7px 12px; border: 1px solid #fff; border-radius: 2px; background: linear-gradient(#fafdff, #dff4ff 46%, #9fd9f5 50%, #e6f8ff); color: #23445d; font: 700 .78rem "Lucida Grande", sans-serif; box-shadow: 0 1px 0 #fff inset, 0 1px 2px #31566a; cursor: pointer; }
+    .audio-prompt button:active { transform: translateY(1px); box-shadow: 0 0 0 #77a9c8; }
+
+    @keyframes window-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      body { grid-template-columns: minmax(0, 1fr) minmax(245px, 300px); gap: 24px; padding: 28px; }
+      .profile-content { grid-template-columns: minmax(120px, 165px) minmax(0, 1fr); gap: 22px; padding: 28px 22px; }
+      .pfp { width: min(100%, 165px); }
+      .sidebar { padding: 12px; }
+      .project { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; padding: 9px; }
+      .projectimg { width: 60px; height: 60px; }
     }
-    .projtitle {
-        color:#0a090e
+
+    @media (max-width: 680px) {
+      body { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-height: 100vh; min-height: 100svh; padding: 20px 16px 244px; }
+      .container { width: min(100%, 520px); border-radius: 3px; }
+      .window-topbar { height: 29px; }
+      .window-lights { top: 8px; }
+      .window-lights i { width: 10px; height: 10px; }
+      .profile-content { grid-template-columns: 1fr; gap: 15px; padding: 22px 18px 24px; }
+      .pfp { width: 126px; border-width: 5px; }
+      .identity h1 { margin-bottom: 8px; font-size: clamp(1.65rem, 8vw, 2.3rem); }
+      .identity h3 { margin-bottom: 4px; }
+      .socials { gap: 12px; margin-top: 18px; }
+      .socials a { width: 68px; }
+      .sidebar {
+        position: fixed;
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 10px;
+        z-index: 3;
+        width: auto;
+        max-height: min(220px, 60svh);
+        padding: 11px 12px 13px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: linear-gradient(rgba(94,88,107,.97), rgba(38,35,48,.98));
+        box-shadow: 0 1px 0 rgba(255,255,255,.55) inset, 0 0 0 1px rgba(14,9,24,.8), 0 9px 24px rgba(0,0,0,.5);
+      }
+
+      .sidebar h2 { margin: 0 0 8px; color: #fff; font-size: .83rem; text-align: left; text-shadow: 0 1px 2px #000; }
+      .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow: visible; padding: 2px 1px; }
+      .project-link { min-width: 0; }
+      .project { grid-template-columns: 44px minmax(0, 1fr); gap: 7px; min-height: 0; padding: 7px; }
+      .projectimg { width: 44px; height: 44px; border-radius: 2px; }
+      .projtitle { font-size: .84rem; }
+      .project small { font-size: .7rem; }
+      .audio-prompt { right: 12px; bottom: calc(min(220px, 60svh) + 22px); max-width: calc(100vw - 24px); padding: 10px 12px; font-size: .75rem; }
+      .audio-prompt button { margin-left: 4px; padding: 6px 9px; }
     }
-    a {
-      text-decoration: none; /* Removes underline */
-      color: inherit;        /* Makes the link inherit the parent's color */
+
+    @media (max-width: 380px) {
+      body { padding-right: 12px; padding-left: 12px; }
+      .profile-content { padding-right: 12px; padding-left: 12px; }
+      .project-list { gap: 6px; }
+      .project { grid-template-columns: 38px minmax(0, 1fr); gap: 5px; padding: 6px; }
+      .projectimg { width: 38px; height: 38px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-    <div class="container">
-        <img src="pfp.jpg" class="pfp">
-        <h1><b>CheddarCheesey</b></h1>
-        <h3><b>Local Linux User</b></h3>
-        <small>Arch BTW</small><br><br>
-        <div class="socials">
-            <a target="_blank" href="https://discord.com/users/958719107451207700"><img src="discord.png" width="120px"></a>
-            <a href="https://github.com/joeyjpg/" target="_blank"><img src="github.png" width="120px"></a>
+    <main class="container profile-window">
+        <div class="window-topbar" aria-hidden="true">
+            <span class="window-lights"><i></i><i></i><i></i></span>
         </div>
-    </div>
-    <div class="sidebar">
-        <b><h2>Cool<br>shit<br>i<br>made<br></h2></b>
-        <a target="_blank" href="https://github.com/joeyjpg/wallpapers"><div class="project">
-            <img class="projectimg" src="wallpapers.png">
-            <div class="projtitle">Wallpapers</div>
-            <small>Graphic design is my passion.</small>
-        </div></a>
-        <br>
-        <a target="_blank" href="https://github.com/joeyjpg/coolnotifs"><div class="project">
-            <img class="projectimg" src="coolnotifs.png">
-            <div class="projtitle">Coolnotifs</div>
-            <small>Janky but cool python notifs.</small>
-        </div></a>
+        <div class="profile-content">
+            <img src="pfp.jpg" class="pfp" alt="CloverOfFour profile picture">
+            <div class="identity">
+                <h1><b>CloverOfFour</b></h1>
+                <h3><b>Local Linux User</b></h3>
+                <small>Fedora BTW</small>
+                <div class="socials" aria-label="Social links">
+                    <a target="_blank" rel="noopener noreferrer" href="https://discord.com/users/958719107451207700" aria-label="Discord"><img src="discord.png" alt=""></a>
+                    <a href="https://github.com/joeyjpg/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="github.png" alt=""></a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <aside class="sidebar" aria-labelledby="projects-title">
+        <h2 id="projects-title">I have some projects</h2>
+        <div class="project-list">
+            <a class="project-link" target="_blank" rel="noopener noreferrer" href="https://github.com/joeyjpg/TubeReplacer-Plus"><div class="project">
+                <img class="projectimg" src="tubereplacer.png" alt="">
+                <div class="project-copy">
+                    <div class="projtitle">TubeReplacer+</div>
+                    <small>YT Morphe for your grandmother.</small>
+                </div>
+            </div></a>
+            <a class="project-link" target="_blank" rel="noopener noreferrer" href="https://github.com/joeyjpg/PinterestDarkmodeTweak"><div class="project">
+                <img class="projectimg" src="pinterest.png" alt="">
+                <div class="project-copy">
+                    <div class="projtitle">Pinterest Dark Mode</div>
+                    <small>For the three people with ios 6, pinterest, and a want for dark mode.</small>
+                </div>
+            </div></a>
+        </div>
+    </aside>
+    <audio id="audio" preload="auto">
+        <source src="Body Measurement Theme - Wii Fit Wii Fit Plus Soundtrack.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+    <div id="audio-prompt" class="audio-prompt" role="status" aria-live="polite" hidden>
+        Allow the background music to play?
+        <button id="audio-play-button" type="button">Play music</button>
     </div>
     <script>
-        window.onload = function() {
-            var audio = document.getElementById('audio');
-            // This ensures the audio can play without interruptions (ensuring enough data has loaded)
-            var randomTime = Math.random() * audio.duration; // Random time within the audio duration
-            audio.currentTime = randomTime; // Set the audio to start at the random time
-            
-            // Debugging: Check if the randomTime is set correctly
-            console.log("Starting audio at:", randomTime, "seconds");
-            
-            audio.play().then(() => {
-                console.log("Audio is playing.");
-            }).catch((error) => {
-                console.error("Error playing audio:", error);
-            });
-        };
-        
-        // Ensure audio doesn't try to autoplay if the browser blocks it
-        audio.load(); // Start loading the audio file
+        const audio = document.getElementById("audio");
+        const audioPrompt = document.getElementById("audio-prompt");
+        const audioPlayButton = document.getElementById("audio-play-button");
+
+        audio.addEventListener("loadedmetadata", async () => {
+            audio.currentTime = Math.random() * audio.duration;
+            try {
+                await audio.play();
+            } catch (error) {
+                if (error.name === "NotAllowedError") {
+                    audioPrompt.hidden = false;
+                } else {
+                    console.error("Unable to play background music:", error);
+                }
+            }
+        }, { once: true });
+
+        audioPlayButton.addEventListener("click", async () => {
+            try {
+                await audio.play();
+                audioPrompt.hidden = true;
+            } catch (error) {
+                console.error("Unable to play background music:", error);
+            }
+        });
+
+        audio.load();
     </script>
 </body>
 </html>
-
-<audio id="audio" preload="auto">
-    <source src="2ambylostsounds.mp3" type="audio/mp3">  <!-- Music from https://www.youtube.com/watch?v=xDih5SwFs_c -->
-    Your browser does not support the audio element.
-</audio>
