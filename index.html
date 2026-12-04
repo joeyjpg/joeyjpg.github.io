@@ -143,9 +143,11 @@
     .projtitle { margin-bottom: 5px; color: #203d56; font: 700 .88rem/1.25 "Lucida Grande", sans-serif; overflow-wrap: anywhere; }
     .project small { display: block; color: #394e60; font: 400 .72rem/1.45 "Lucida Grande", sans-serif; overflow-wrap: anywhere; }
 
-    .audio-prompt { position: fixed; right: 18px; bottom: 18px; z-index: 5; max-width: min(440px, calc(100vw - 36px)); padding: 13px 15px; border: 1px solid #fff; border-radius: 3px; background: linear-gradient(#fff, #e9e9e9 46%, #c5c5c5 50%, #f5f5f5); color: #333; box-shadow: 0 1px 0 #fff inset, 0 6px 20px rgba(0,0,0,.38); font: 500 .82rem/1.4 "Lucida Grande", sans-serif; }
+    .audio-prompt { position: fixed; right: 18px; bottom: 18px; z-index: 5; display: flex; align-items: center; gap: 9px; max-width: min(440px, calc(100vw - 36px)); padding: 13px 15px; border: 1px solid #fff; border-radius: 3px; background: linear-gradient(#fff, #e9e9e9 46%, #c5c5c5 50%, #f5f5f5); color: #333; box-shadow: 0 1px 0 #fff inset, 0 6px 20px rgba(0,0,0,.38); font: 500 .82rem/1.4 "Lucida Grande", sans-serif; }
     .audio-prompt[hidden] { display: none; }
-    .audio-prompt button { margin-left: 9px; padding: 7px 12px; border: 1px solid #fff; border-radius: 2px; background: linear-gradient(#fafdff, #dff4ff 46%, #9fd9f5 50%, #e6f8ff); color: #23445d; font: 700 .78rem "Lucida Grande", sans-serif; box-shadow: 0 1px 0 #fff inset, 0 1px 2px #31566a; cursor: pointer; }
+    .audio-prompt button { margin: 0; padding: 7px 12px; border: 1px solid #fff; border-radius: 2px; background: linear-gradient(#fafdff, #dff4ff 46%, #9fd9f5 50%, #e6f8ff); color: #23445d; font: 700 .78rem "Lucida Grande", sans-serif; box-shadow: 0 1px 0 #fff inset, 0 1px 2px #31566a; cursor: pointer; }
+    .audio-prompt .audio-dismiss-button { flex: 0 0 auto; padding: 2px 6px; background: linear-gradient(#fff, #e0e0e0 50%, #c3c3c3); font-size: 1rem; line-height: 1.1; }
+    .audio-prompt span { min-width: 0; }
     .audio-prompt button:active { transform: translateY(1px); box-shadow: 0 0 0 #77a9c8; }
 
     @keyframes window-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -194,7 +196,8 @@
       .projtitle { font-size: .84rem; }
       .project small { font-size: .7rem; }
       .audio-prompt { right: 12px; bottom: calc(min(220px, 60svh) + 22px); max-width: calc(100vw - 24px); padding: 10px 12px; font-size: .75rem; }
-      .audio-prompt button { margin-left: 4px; padding: 6px 9px; }
+      .audio-prompt button { padding: 6px 9px; }
+      .audio-prompt .audio-dismiss-button { padding: 2px 6px; }
     }
 
     @media (max-width: 380px) {
@@ -252,12 +255,14 @@
         Your browser does not support the audio element.
     </audio>
     <div id="audio-prompt" class="audio-prompt" role="status" aria-live="polite" hidden>
-        Allow the background music to play?
+        <button id="audio-dismiss-button" class="audio-dismiss-button" type="button" aria-label="Close music prompt">×</button>
+        <span>Allow the background music to play?</span>
         <button id="audio-play-button" type="button">Play music</button>
     </div>
     <script>
         const audio = document.getElementById("audio");
         const audioPrompt = document.getElementById("audio-prompt");
+        const audioDismissButton = document.getElementById("audio-dismiss-button");
         const audioPlayButton = document.getElementById("audio-play-button");
 
         audio.addEventListener("loadedmetadata", async () => {
@@ -280,6 +285,10 @@
             } catch (error) {
                 console.error("Unable to play background music:", error);
             }
+        });
+
+        audioDismissButton.addEventListener("click", () => {
+            audioPrompt.hidden = true;
         });
 
         audio.load();
